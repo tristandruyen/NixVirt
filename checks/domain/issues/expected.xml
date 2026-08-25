@@ -4,6 +4,18 @@
     <model>test</model>
   </cpu>
   <devices>
+    <hostdev mode='subsystem' type='usb' managed='yes'>
+      <source>
+        <vendor id='0d46'/>
+        <product id='3014'/>
+      </source>
+    </hostdev>
+    <hostdev mode='subsystem' type='usb'>
+      <source>
+        <vendor id='1046'/>
+        <product id='12308'/>
+      </source>
+    </hostdev>
     <interface type='vhostuser'>
       <source mode='client' type='unix' path='/tmp/vhost.sock'>
         <reconnect enabled='yes' timeout='10'/>

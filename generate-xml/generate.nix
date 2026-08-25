@@ -40,6 +40,12 @@ rec
   typeConstant = c: x: c;
   typeString = typeConvert "string" builtins.isString id;
   typeInt = typeConvert "int" builtins.isInt builtins.toString;
+  # libvirt parses some ids (e.g. USB vendor/product) as hex, so they must be
+  # expressible as strings; ints are kept working via decimal conversion.
+  typeIntOrString =
+    typeConvert "int or string"
+      (x: builtins.isInt x || builtins.isString x)
+      (x: if builtins.isInt x then builtins.toString x else x);
   typeBoolYesNo = typeConvert "bool" builtins.isBool yesno;
   typeBoolOnOff = typeConvert "bool" builtins.isBool onoff;
   typePath = typeConvert "path or string" (x: builtins.isPath x || builtins.isString x) builtins.toString;

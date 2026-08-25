@@ -415,8 +415,8 @@ let
                       (subattr "startupPolicy" typeString)
                     ]
                     [
-                      (subelem "vendor" [ (subattr "id" typeInt) ] [ ])
-                      (subelem "product" [ (subattr "id" typeInt) ] [ ])
+                      (subelem "vendor" [ (subattr "id" typeIntOrString) ] [ ])
+                      (subelem "product" [ (subattr "id" typeIntOrString) ] [ ])
                       addresselem
                     ]
                   )

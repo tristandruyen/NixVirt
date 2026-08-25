@@ -44,4 +44,25 @@
       };
     }
   ];
+  devices.hostdev = [
+    {
+      mode = "subsystem";
+      type = "usb";
+      managed = true;
+      source = {
+        # hex ids, as parsed by libvirt
+        vendor = { id = "0d46"; };
+        product = { id = "3014"; };
+      };
+    }
+    {
+      mode = "subsystem";
+      type = "usb";
+      source = {
+        # ints still render as decimal strings
+        vendor = { id = 1046; };
+        product = { id = 12308; };
+      };
+    }
+  ];
 }
